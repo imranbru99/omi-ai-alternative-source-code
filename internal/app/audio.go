@@ -270,7 +270,7 @@ func (s *service) hear(x context.Context, ear Row, k clip, hint string) (string,
 		return "", err
 	}
 	if rs.StatusCode != 200 {
-		slog.Warn("speech service refused the request", "status", rs.StatusCode, "answer", platform.Trunc(300, string(raw))) // people see the status only
+		slog.Warn("speech service refused the request", "status", rs.StatusCode, "bytes", len(raw)) // people see the status only
 		return "", platform.UserError(fmt.Sprintf("The speech service answered with status %d.", rs.StatusCode))
 	}
 	var out struct{ Text *string }
