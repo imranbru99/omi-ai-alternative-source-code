@@ -32,7 +32,9 @@ var Brand = platform.Brand{
 	Nav: []platform.NavItem{
 		{Href: "/app/talks", Label: "Conversations", Icon: "chat", Min: "viewer"}, {Href: "/app/tasks", Label: "Tasks", Icon: "check", Min: "viewer"}, {Href: "/app/memories", Label: "Memories", Icon: "book", Min: "viewer"}, {Href: "/app/search", Label: "Search", Icon: "search", Min: "viewer"}, {Href: "/app/extensions", Label: "Extensions", Icon: "plug", Min: "viewer"}, {Href: "/app/devices", Label: "Devices", Icon: "cpu", Min: "viewer"}, {Href: "/app/mine", Label: "My data", Icon: "shield", Min: "viewer"},
 	},
-	Metrics:   map[string]string{"talks": "conversations", "minutes": "minutes of sound"},
+	Metrics: map[string]string{"talks": "conversations", "minutes": "minutes of sound"},
+	Post: platform.Post{Title: "Say it before you record", Summary: "An announcement costs ten seconds and buys trust.",
+		Body: "A hidden recording poisons every conversation that follows it. In many countries it is also forbidden, so check the rules where you live.\n\nSay at the beginning that you would like to record, what for, who will read it and when it will be deleted. Then ask, and mean the question. If somebody hesitates, take notes by hand. When a topic becomes private, pause without being asked.\n\nAforesaid puts the announcement, the pause and the red sign in the first row. No program can take over the asking."},
 	About:     []string{"Good intentions from a conversation often disappear before the next one begins. Aforesaid keeps the few things that matter and shows the sentence behind each of them, so nobody has to argue about what was meant.", "Recording other people is a serious matter. That is why the announcement, the pause, the red sign and the deletion are at the centre of the product and not in a settings page. The source code is open, so you can check every promise."},
 	DocsIntro: "Send conversations from other systems, receive tasks in your own programs and connect devices that you build.",
 }
