@@ -13,6 +13,9 @@ func (a *App) SeedDemo(domain func(a *App, ws, owner int64) error) error {
 	if a.DB.Int("SELECT COUNT(*) FROM users WHERE email='owner@demo.test'") > 0 {
 		return nil
 	}
+	base := a.Cfg.LLMBase
+	a.Cfg.LLMBase = "" // sample data costs nobody anything: the configured model is asked only after the demo has started
+	defer func() { a.Cfg.LLMBase = base }()
 	const pass = "demo-pass-2026"
 	ids := map[string]int64{}
 	for _, u := range [][3]string{{"Admin Demo", "admin", "admin"}, {"Support Demo", "support", "support"}, {"Olivia Owner", "owner", "user"}, {"Mahin Manager", "manager", "user"}, {"Elena Editor", "editor", "user"}, {"Victor Viewer", "viewer", "user"}} {
